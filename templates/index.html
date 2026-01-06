@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Car Price Predictor</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Car Price Predictor</h1>
+    <p>Enter details and click Predict to get an estimated price.</p>
+
+    <form id="predictForm">
+      <label>Company
+        <select name="company" id="company">
+          {% for company in companies %}
+          <option value="{{ company }}">{{ company }}</option>
+          {% endfor %}
+        </select>
+      </label>
+
+      <label>Model
+        <select name="car_models" id="car_models">
+          {% for model in car_models %}
+          <option value="{{ model }}">{{ model }}</option>
+          {% endfor %}
+        </select>
+      </label>
+
+      <label>Year
+        <select name="year" id="year">
+          {% for y in years %}
+          <option value="{{ y }}">{{ y }}</option>
+          {% endfor %}
+        </select>
+      </label>
+
+      <label>Fuel Type
+        <select name="fuel_type" id="fuel_type">
+          {% for fuel in fuel_types %}
+          <option value="{{ fuel }}">{{ fuel }}</option>
+          {% endfor %}
+        </select>
+      </label>
+
+      <label>Kms Driven
+        <input type="number" name="kilo_driven" id="kilo_driven" value="10000">
+      </label>
+
+      <button type="button" id="predictBtn">Predict Price</button>
+    </form>
+
+    <div id="result" class="result"></div>
+  </div>
+
+<script>
+  document.getElementById('predictBtn').addEventListener('click', async function() {
+    const form = document.getElementById('predictForm');
+    const fd = new FormData(form);
+
+    document.getElementById('result').textContent = 'Predicting...';
+
+    try {
+      const res = await fetch('/predict', { method: 'POST', body: fd });
+      const text = await res.text();
+      document.getElementById('result').innerHTML = '<strong>Prediction: ₹' + text + '</strong>';
+    } catch (err) {
+      document.getElementById('result').textContent = 'Error: ' + err;
+    }
+  });
+</script>
+</body>
+</html>

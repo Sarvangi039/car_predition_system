@@ -1,0 +1,23 @@
+# Virtual environments
+.venv/
+venv/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Editor files
+.vscode/
+.idea/
+.DS_Store
+
+# Logs
+*.log
+
+# Notebook checkpoints
+.ipynb_checkpoints/
+
+# Do not ignore model and data (kept per user request)
+# *.pkl
+# *.csv

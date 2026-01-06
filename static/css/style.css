@@ -1,0 +1,18 @@
+body{
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f4f6f8;
+  color: #222;
+  padding: 20px;
+}
+.container{
+  max-width:700px;
+  margin: 20px auto;
+  background: #fff;
+  padding: 20px;
+  border-radius: 6px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+}
+label{ display:block; margin:10px 0; }
+input, select{ width:100%; padding:8px; margin-top:6px; box-sizing:border-box }
+button{ background:#2b7cff; color:white; padding:10px 16px; border:none; border-radius:4px; cursor:pointer }
+.result{ margin-top:14px; font-size:1.2rem; }
